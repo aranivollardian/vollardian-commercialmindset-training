@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thinking Commercially — Vollardian 2026</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --black: #0a0a0a;
+    --off-black: #111111;
+    --dark: #1a1a1a;
+    --card-bg: #161616;
+    --teal: #1D9E75;
+    --teal-bright: #22C48E;
+    --teal-dim: #0F6E56;
+    --teal-pale: rgba(29,158,117,0.12);
+    --white: #ffffff;
+    --off-white: #e8e8e8;
+    --gray: #888888;
+    --gray-dim: #555555;
+    --border: rgba(255,255,255,0.08);
+    --border-strong: rgba(255,255,255,0.15);
+    --red: #E24B4A;
+    --amber: #E8A020;
+    --radius: 4px;
+    --radius-lg: 6px;
+  }
+
+  body {
+    font-family: Arial, 'Arial Black', Helvetica, sans-serif;
+    background: var(--black);
+    color: var(--white);
+    min-height: 100vh;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  /* ── PAGE LAYOUT ── */
+  .page-wrap {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 1.5rem 5rem;
+  }
+
+  /* ── HEADER ── */
+  .site-header {
+    padding: 2.5rem 0 2rem;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 2.5rem;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .logo {
+    font-family: Arial Black, Arial, Helvetica, sans-serif;
+    font-weight: 900;
+    font-size: 13px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--teal);
+  }
+  .header-right {
+    text-align: right;
+  }
+  .workshop-kicker {
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gray);
+    margin-bottom: 0.3rem;
+  }
+  .workshop-title {
+    font-family: Arial Black, Arial, Helvetica, sans-serif;
+    font-weight: 900;
+    font-size: 32px;
+    letter-spacing: -0.5px;
+    text-transform: uppercase;
+    color: var(--white);
+    line-height: 1;
+  }
+  .workshop-title span { color: var(--teal); }
+  .workshop-meta {
+    font-size: 11px;
+    color: var(--gray);
+    margin-top: 0.5rem;
+    letter-spacing: 0.05em;
+  }
+
+  /* ── OPENING STATEMENT ── */
+  .opening-block {
+    background: var(--card-bg);
+    border-left: 3px solid var(--teal);
+    padding: 1.5rem 2rem;
+    margin-bottom: 2.5rem;
+  }
+  .opening-text {
+    font-size: 15px;
+    color: var(--off-white);
+    line-height: 1.75;
+    font-style: italic;
+  }
+
+  /* ── TAB BAR ── */
+  .tab-bar-wrap {
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 2.5rem;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .tab-bar {
+    display: flex;
+    min-width: max-content;
+  }
+  .tab-btn {
+    padding: 0.7rem 1rem 0.65rem;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gray);
+    cursor: pointer;
+    border: none;
+    background: none;
+    border-bottom: 2px solid transparent;
+    white-space: nowrap;
+    transition: color 0.15s, border-color 0.15s;
+    margin-bottom: -1px;
+  }
+  .tab-btn:hover { color: var(--off-white); }
+  .tab-btn.active {
+    color: var(--teal-bright);
+    border-bottom-color: var(--teal-bright);
+  }
+  .tab-num {
+    display: block;
+    font-size: 9px;
+    color: var(--gray-dim);
+    margin-bottom: 3px;
+    font-weight: 400;
+    letter-spacing: 0.06em;
+  }
+  .tab-btn.active .tab-num { color: var(--teal-dim); }
+
+  /* ── SECTIONS ── */
+  .section { display: none; }
+  .section.active { display: block; }
+
+  /* ── PRINCIPLE HERO ── */
+  .principle-hero {
+    margin-bottom: 2.5rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .principle-eyebrow {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+  .principle-eyebrow::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+  .principle-title-big {
+    font-family: Arial Black, Arial, Helvetica, sans-serif;
+    font-weight: 900;
+    font-size: 34px;
+    letter-spacing: -0.5px;
+    text-transform: uppercase;
+    color: var(--white);
+    line-height: 1.05;
+    margin-bottom: 0.75rem;
+  }
+  .principle-tagline {
+    font-size: 14px;
+    color: var(--gray);
+    line-height: 1.6;
+    max-width: 580px;
+  }
+
+  /* ── CONTENT BLOCKS ── */
+  .content-block { margin-bottom: 1.75rem; }
+  .block-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 0.65rem;
+  }
+  .block-text {
+    font-size: 14px;
+    color: var(--off-white);
+    line-height: 1.75;
+  }
+
+  /* ── CALLOUTS ── */
+  .callout {
+    padding: 1.25rem 1.5rem;
+    margin: 1.5rem 0;
+    border-left: 3px solid var(--gray-dim);
+    background: var(--card-bg);
+  }
+  .callout-green { border-left-color: var(--teal); }
+  .callout-red { border-left-color: var(--red); }
+  .callout-amber { border-left-color: var(--amber); }
+  .callout-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+    color: var(--gray);
+  }
+  .callout-green .callout-label { color: var(--teal); }
+  .callout-red .callout-label { color: var(--red); }
+  .callout-amber .callout-label { color: var(--amber); }
+  .callout-text { font-size: 14px; color: var(--off-white); line-height: 1.7; }
+
+  /* ── EXERCISE ── */
+  .exercise-card {
+    border: 1px solid var(--teal-dim);
+    background: rgba(29,158,117,0.06);
+    padding: 1.5rem;
+    margin-top: 2rem;
+  }
+  .exercise-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--teal-bright);
+    margin-bottom: 0.75rem;
+  }
+  .exercise-text { font-size: 14px; color: var(--off-white); line-height: 1.75; }
+  .exercise-text p { margin-bottom: 0.65rem; }
+  .exercise-text p:last-child { margin-bottom: 0; }
+
+  /* ── WARN LIST ── */
+  .warn-list { list-style: none; padding: 0; margin-top: 0.75rem; }
+  .warn-list li {
+    font-size: 14px;
+    color: var(--off-white);
+    padding: 0.5rem 0 0.5rem 1.5rem;
+    position: relative;
+    border-bottom: 1px solid var(--border);
+    line-height: 1.55;
+  }
+  .warn-list li:last-child { border-bottom: none; }
+  .warn-list li::before { content: "→"; position: absolute; left: 0; color: var(--red); font-size: 12px; top: 0.55rem; }
+
+  /* ── TWO COL ── */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    margin: 1.5rem 0;
+    background: var(--border);
+  }
+  @media (max-width: 560px) { .two-col { grid-template-columns: 1fr; } }
+  .col-card {
+    background: var(--card-bg);
+    padding: 1.25rem 1.5rem;
+  }
+  .col-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    margin-bottom: 0.85rem;
+  }
+  .col-label-red { color: var(--red); }
+  .col-label-green { color: var(--teal); }
+  .col-list { list-style: none; padding: 0; }
+  .col-list li {
+    font-size: 13px;
+    color: var(--off-white);
+    padding: 0.4rem 0 0.4rem 1rem;
+    position: relative;
+    border-bottom: 1px solid var(--border);
+    line-height: 1.55;
+  }
+  .col-list li:last-child { border-bottom: none; }
+  .col-list li::before { content: "–"; position: absolute; left: 0; color: var(--gray-dim); }
+
+  /* ── CASE STUDY ── */
+  .case-study-box {
+    border-left: 3px solid var(--red);
+    background: var(--card-bg);
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 1px;
+  }
+  .case-study-box.positive { border-left-color: var(--teal); }
+  .cs-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 0.4rem;
+  }
+  .case-study-box.positive .cs-label { color: var(--teal); }
+  .cs-title {
+    font-family: Arial Black, Arial, Helvetica, sans-serif;
+    font-weight: 900;
+    font-size: 14px;
+    text-transform: uppercase;
+    color: var(--white);
+    margin-bottom: 0.5rem;
+    letter-spacing: 0.02em;
+  }
+  .cs-text { font-size: 14px; color: var(--off-white); line-height: 1.7; }
+
+  /* ── SHIFT TABLE ── */
+  .shift-table { width: 100%; border-collapse: collapse; font-size: 13.5px; margin-bottom: 2rem; }
+  .shift-table th {
+    padding: 0.65rem 1rem;
+    text-align: left;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gray);
+    border-bottom: 1px solid var(--border-strong);
+    background: var(--card-bg);
+  }
+  .shift-table td {
+    padding: 0.65rem 1rem;
+    vertical-align: top;
+    border-bottom: 1px solid var(--border);
+    color: var(--off-white);
+    line-height: 1.55;
+  }
+  .shift-table tr:last-child td { border-bottom: none; }
+  .from-col { color: var(--gray) !important; }
+
+  /* ── SECTION INTRO ── */
+  .section-intro {
+    font-size: 14px;
+    color: var(--gray);
+    line-height: 1.75;
+    margin-bottom: 2rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  /* ── SCENARIOS ── */
+  .scenario-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    margin-bottom: 2px;
+    overflow: hidden;
+  }
+  .scenario-header {
+    padding: 1.1rem 1.4rem;
+    cursor: pointer;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    user-select: none;
+  }
+  .scenario-header:hover { background: #1e1e1e; }
+  .scenario-title {
+    font-family: Arial Black, Arial, Helvetica, sans-serif;
+    font-weight: 900;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: var(--white);
+    margin-bottom: 0.25rem;
+  }
+  .scenario-sub { font-size: 12.5px; color: var(--gray); }
+  .scenario-badge {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    background: var(--teal-pale);
+    color: var(--teal-bright);
+  }
+  .chev {
+    color: var(--gray-dim);
+    font-size: 16px;
+    flex-shrink: 0;
+    margin-top: 2px;
+    transition: transform 0.2s;
+    line-height: 1;
+  }
+  .scenario-card.open .chev { transform: rotate(180deg); }
+  .scenario-body {
+    display: none;
+    padding: 0 1.4rem 1.4rem;
+    border-top: 1px solid var(--border);
+  }
+  .scenario-card.open .scenario-body { display: block; }
+  .scenario-situation {
+    padding: 0.85rem 0;
+    font-size: 14px;
+    color: var(--off-white);
+    line-height: 1.7;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 1rem;
+  }
+  .reveal-btn {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--border-strong);
+    background: none;
+    color: var(--gray);
+    cursor: pointer;
+    margin-bottom: 1rem;
+    transition: border-color 0.12s, color 0.12s;
+    display: inline-block;
+  }
+  .reveal-btn:hover { border-color: var(--teal); color: var(--teal); }
+  .model-answer {
+    display: none;
+    background: rgba(29,158,117,0.08);
+    border-left: 2px solid var(--teal);
+    padding: 1rem 1.25rem;
+    margin-bottom: 1rem;
+  }
+  .model-answer.visible { display: block; }
+  .model-answer-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 0.5rem;
+  }
+  .model-answer p { font-size: 14px; color: var(--off-white); line-height: 1.7; margin-bottom: 0.5rem; }
+  .model-answer p:last-child { margin-bottom: 0; }
+  .dq-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gray-dim);
+    margin-bottom: 0.5rem;
+  }
+  .dq-list { list-style: none; padding: 0; }
+  .dq-list li {
+    font-size: 13.5px;
+    color: var(--off-white);
+    padding: 0.35rem 0 0.35rem 1.2rem;
+    position: relative;
+    line-height: 1.55;
+  }
+  .dq-list li::before { content: "→"; position: absolute; left: 0; color: var(--gray-dim); font-size: 11px; top: 0.4rem; }
+
+  /* ── PHRASE ROWS ── */
+  .phrase-rows { margin-top: 0.5rem; }
+  .phrase-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    margin-bottom: 1px;
+    background: var(--border);
+  }
+  @media (max-width: 480px) { .phrase-row { grid-template-columns: 1fr; } }
+  .phrase-half {
+    background: var(--card-bg);
+    padding: 0.85rem 1.1rem;
+  }
+  .phrase-sub {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    margin-bottom: 0.35rem;
+  }
+  .phrase-avoid { color: var(--red); }
+  .phrase-instead { color: var(--teal); }
+  .phrase-text { font-size: 13.5px; color: var(--off-white); line-height: 1.55; font-style: italic; }
+
+  /* ── FOOTER ── */
+  .workshop-footer {
+    margin-top: 4rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+  .footer-logo {
+    font-family: Arial Black, Arial, Helvetica, sans-serif;
+    font-weight: 900;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--teal);
+  }
+  .footer-meta { font-size: 11px; color: var(--gray-dim); letter-spacing: 0.05em; }
+
+  /* scrollbar */
+  ::-webkit-scrollbar { height: 3px; width: 3px; }
+  ::-webkit-scrollbar-track { background: var(--black); }
+  ::-webkit-scrollbar-thumb { background: var(--gray-dim); }
+</style>
+</head>
+<body>
+<div class="page-wrap">
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="logo">Vollardian</div>
+    <div class="header-right">
+      <div class="workshop-kicker">Internal Workshop · 2026</div>
+      <div class="workshop-title">Thinking <span>Commercially</span></div>
+      <div class="workshop-meta">2 hours &nbsp;·&nbsp; Project Leaders &nbsp;·&nbsp; 8 modules</div>
+    </div>
+  </header>
+
+  <!-- OPENING STATEMENT -->
+  <div class="opening-block">
+    <div class="opening-text">"We're not here today because anyone is doing a bad job. The work is good. But there's a ceiling on what good technical work alone can achieve — for you, and for us. Commercial mindset is what breaks through it. And here's the thing: we don't think it can be fully taught. You either start seeing clients as relationships or you don't. What we can do is show you what it looks like, give you the language, and put you in situations where you have to practise. The rest is up to you."</div>
+  </div>
+
+  <!-- TABS -->
+  <div class="tab-bar-wrap">
+    <div class="tab-bar" role="tablist">
+      <button class="tab-btn active" role="tab" onclick="switchTab('overview')"><span class="tab-num">Intro</span>Overview</button>
+      <button class="tab-btn" role="tab" onclick="switchTab('p1')"><span class="tab-num">01</span>Mates</button>
+      <button class="tab-btn" role="tab" onclick="switchTab('p2')"><span class="tab-num">02</span>Wow Moment</button>
+      <button class="tab-btn" role="tab" onclick="switchTab('p3')"><span class="tab-num">03</span>Money</button>
+      <button class="tab-btn" role="tab" onclick="switchTab('p4')"><span class="tab-num">04</span>Dots</button>
+      <button class="tab-btn" role="tab" onclick="switchTab('p5')"><span class="tab-num">05</span>Listen</button>
+      <button class="tab-btn" role="tab" onclick="switchTab('p6')"><span class="tab-num">06</span>Urgency</button>
+      <button class="tab-btn" role="tab" onclick="switchTab('adapt')"><span class="tab-num">07</span>Adaptability</button>
+      <button class="tab-btn" role="tab" onclick="switchTab('pricing')"><span class="tab-num">08</span>Pricing Extras</button>
+    </div>
+  </div>
+
+  <!-- ── OVERVIEW ── -->
+  <div id="tab-overview" class="section active">
+    <div class="section-intro">Eight modules. Work through each tab with your team — every one has a core principle, a real example, and a discussion exercise. Start here to understand the shift we're asking everyone to make.</div>
+
+    <table class="shift-table">
+      <thead>
+        <tr>
+          <th>From: project delivery</th>
+          <th>To: commercial relationships</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td class="from-col">Complete the brief, move on</td><td>Every engagement opens the next one</td></tr>
+        <tr><td class="from-col">Wait for the next task</td><td>Proactively advise — don't wait to be asked</td></tr>
+        <tr><td class="from-col">Relationship with one contact only</td><td>Build relationships across the org</td></tr>
+        <tr><td class="from-col">Measure success by deliverable quality</td><td>Measure success by client outcomes and growth</td></tr>
+        <tr><td class="from-col">"They'll call us if they need more"</td><td>Leave breadcrumbs for the next engagement</td></tr>
+      </tbody>
+    </table>
+
+    <div class="content-block">
+      <div class="block-label">Your job</div>
+      <div class="block-text">Your job is not just to deliver a project. Your job is to make the next engagement feel inevitable. Surface new problems during delivery — don't save them for a debrief. Build relationships beyond your direct contact. Give your client champion the language and the business case to sell Vollardian internally.</div>
+    </div>
+
+    <div class="callout callout-amber">
+      <div class="callout-label">A word of warning</div>
+      <div class="callout-text">Commercial mindset isn't a technique. You can't fake it and clients will know if you try. The goal of today is to get you thinking differently — not to give you a script.</div>
+    </div>
+  </div>
+
+  <!-- ── P1 ── -->
+  <div id="tab-p1" class="section">
+    <div class="principle-hero">
+      <div class="principle-eyebrow">Principle 01</div>
+      <div class="principle-title-big">Become mates<br>with your client</div>
+      <div class="principle-tagline">The best client relationships feel like a peer-to-peer catch-up, not a status update.</div>
+    </div>
+    <div class="content-block">
+      <div class="block-label">The principle</div>
+      <div class="block-text">The best client relationships are ones where you can pick up the phone, share an idea, or ask for help without it feeling like a formal interaction. This doesn't happen overnight. It happens through consistent, genuine interest in the other person and their business.</div>
+    </div>
+    <div class="content-block">
+      <div class="block-label">What this actually looks like</div>
+      <div class="block-text">Get to know them as people. What drives them? What are they worried about? What are they excited about outside of work? When you build this kind of rapport, two things happen: they start calling you with ideas and opportunities rather than you always chasing them, and they become far more open about the real problems in the business — not just the sanitised version.</div>
+    </div>
+    <div class="callout callout-green">
+      <div class="callout-label">The goal</div>
+      <div class="callout-text">You want the client to see you as an extension of their team, not an external contractor. When they're thinking about a new challenge or opportunity, your name should be one of the first that comes to mind. That only happens if the relationship goes beyond transactional.</div>
+    </div>
+    <div class="exercise-card">
+      <div class="exercise-label">Exercise — 10 mins</div>
+      <div class="exercise-text">
+        <p>Pick one of your current clients. What do you actually know about them as a person — not their role, not the project?</p>
+        <p>What are they worried about right now? What would make their year?</p>
+        <p>If you can't answer those questions, that's the gap. Share with the group: what's one thing you could do this week to change that?</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── P2 ── -->
+  <div id="tab-p2" class="section">
+    <div class="principle-hero">
+      <div class="principle-eyebrow">Principle 02</div>
+      <div class="principle-title-big">Create a wow<br>moment in week 1</div>
+      <div class="principle-tagline">First impressions set the tone for the entire engagement.</div>
+    </div>
+    <div class="content-block">
+      <div class="block-label">The principle</div>
+      <div class="block-text">Momentum is highest at the start. The client is excited, they're investing time, and they want to see results. This is where your week 1 wow factor matters most. Move fast, show value early, and keep the energy high. It doesn't have to be your biggest deliverable — it just has to make them think "yes, we chose the right people."</div>
+    </div>
+    <div class="content-block">
+      <div class="block-label">Example</div>
+      <div class="block-text">Sending a tight, insight-led summary of your first kick-off meeting — one that surfaces an observation they hadn't articulated themselves — lands very differently from a project plan template. It signals that you're already thinking about their business, not just managing your workload.</div>
+    </div>
+    <div class="callout callout-amber">
+      <div class="callout-label">The trap</div>
+      <div class="callout-text">Most people spend week 1 setting up processes and getting access to systems. That's necessary — but it's invisible to the client. Find one thing that creates visible value fast, even if it's small.</div>
+    </div>
+    <div class="exercise-card">
+      <div class="exercise-label">Exercise — 10 mins</div>
+      <div class="exercise-text">
+        <p>Think about your last new engagement kick-off. What was the first thing you delivered? How did the client respond?</p>
+        <p>If you were starting that engagement again tomorrow, what would you do differently in week 1?</p>
+        <p>Go around the group — what's the best "wow moment" anyone has pulled off early in an engagement?</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── P3 ── -->
+  <div id="tab-p3" class="section">
+    <div class="principle-hero">
+      <div class="principle-eyebrow">Principle 03</div>
+      <div class="principle-title-big">Understand how<br>the business makes money</div>
+      <div class="principle-tagline">If you don't understand exactly how customers buy, you can't change how clients sell.</div>
+    </div>
+    <div class="content-block">
+      <div class="block-label">The principle</div>
+      <div class="block-text">This is the foundation of everything. You need to be able to draw the customer journey from memory — from first touchpoint to closed deal to renewal. You need to know the numbers: what's the average deal size, the close rate, the sales cycle length. Where is money being left on the table? What's slowing deals down?</div>
+    </div>
+    <div class="content-block">
+      <div class="block-label">Why it matters</div>
+      <div class="block-text">If you can't answer these questions, your recommendations are floating without an anchor. Anyone can deliver a HubSpot build. Not everyone can explain how that build changes the client's revenue trajectory — and that's the difference between someone who's useful and someone who's indispensable.</div>
+    </div>
+    <div class="callout callout-green">
+      <div class="callout-label">A useful test</div>
+      <div class="callout-text">Could you walk your client's CEO through their own sales funnel and point to the three biggest friction points? If not, that's your homework.</div>
+    </div>
+    <div class="exercise-card">
+      <div class="exercise-label">Exercise — 15 mins</div>
+      <div class="exercise-text">
+        <p>For one of your current clients, draw out their customer journey from memory right now. Don't look at your notes.</p>
+        <p>Where are the gaps? What don't you know?</p>
+        <p>Share with the group: what's the single most important question you'd ask them next week to fill the most critical gap?</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── P4 ── -->
+  <div id="tab-p4" class="section">
+    <div class="principle-hero">
+      <div class="principle-eyebrow">Principle 04</div>
+      <div class="principle-title-big">Connect<br>the dots</div>
+      <div class="principle-tagline">Map the org. Understand who's who, what they care about, and who has the power to say yes.</div>
+    </div>
+    <div class="content-block">
+      <div class="block-label">The principle</div>
+      <div class="block-text">You should be building a mental map of the client's organisation from day one. Who reports to whom? Who are the informal power brokers? Who is your internal champion, and what do they need from you to sell Vollardian internally? Who else in the business has a problem we could solve?</div>
+    </div>
+    <div class="content-block">
+      <div class="block-label">Why it matters</div>
+      <div class="block-text">These relationships are assets — not just for this engagement, but for the next one. The next time we go in, we already know the landscape. We don't start from scratch. We start from a warm introduction and an existing reputation.</div>
+    </div>
+    <div class="callout callout-amber">
+      <div class="callout-label">The missed opportunity</div>
+      <div class="callout-text">Most project leads talk to one or two people and never go wider. Every person you don't meet is a relationship that doesn't exist yet — and a door that stays closed.</div>
+    </div>
+    <div class="exercise-card">
+      <div class="exercise-label">Exercise — 10 mins</div>
+      <div class="exercise-text">
+        <p>Draw a rough org map of one of your current clients from memory — roles, names, and how they connect. Mark the ones you've had a real conversation with (not just a meeting).</p>
+        <p>Who are you not talking to that you should be? What's one practical way to change that before the end of this engagement?</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── P5 ── -->
+  <div id="tab-p5" class="section">
+    <div class="principle-hero">
+      <div class="principle-eyebrow">Principle 05</div>
+      <div class="principle-title-big">Listen and<br>build memory</div>
+      <div class="principle-tagline">Consider leaving your laptop out of meetings. Listen deeply. You'll retain more than you think.</div>
+    </div>
+    <div class="content-block">
+      <div class="block-label">The principle</div>
+      <div class="block-text">Most people in meetings are thinking about what they'll say next, or typing notes they'll never re-read. Real listening — the kind that builds trust — means being fully present. Try it once: go into a client meeting with just a notebook, or nothing. Write up what you remember afterwards. You'll be surprised how much more you retain, and the client will feel the difference.</div>
+    </div>
+    <div class="content-block">
+      <div class="block-label">What you're listening for</div>
+      <div class="block-text">Not just what they're saying — what they're not saying. What's the thing they mention in passing and then move on from? What are they frustrated about that they're framing as someone else's problem? What are they excited about that doesn't connect to your brief? These are the breadcrumbs.</div>
+    </div>
+    <div class="callout callout-green">
+      <div class="callout-label">The weekly habit</div>
+      <div class="callout-text">After every client interaction, ask yourself: what did I learn this week that changes how I think about their business? Make this a weekly habit and your client relationships will transform.</div>
+    </div>
+    <div class="exercise-card">
+      <div class="exercise-label">Exercise — 10 mins</div>
+      <div class="exercise-text">
+        <p>In your next client meeting, take fewer notes than you normally would. Immediately after, write down everything you remember.</p>
+        <p>For today: share one thing a client has said to you in the last month that felt significant but didn't make it into your project notes. What would you do with it now?</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── P6 ── -->
+  <div id="tab-p6" class="section">
+    <div class="principle-hero">
+      <div class="principle-eyebrow">Principle 06</div>
+      <div class="principle-title-big">Move with<br>speed and urgency</div>
+      <div class="principle-tagline">Clients notice pace. Speed signals that you care about their outcomes as much as they do.</div>
+    </div>
+    <div class="content-block">
+      <div class="block-label">The principle</div>
+      <div class="block-text">Urgency is a commercial signal. When you respond quickly, follow up without being asked, and deliver ahead of expectation, the client notices — even if they never say anything. Slowness creates doubt. "Are they across this? Do they care?" Momentum is a fragile thing and once it drops, it's hard to recover.</div>
+    </div>
+    <div class="content-block">
+      <div class="block-label">Warning signs — momentum is dying</div>
+      <ul class="warn-list">
+        <li>Weekly check-ins have become routine and nobody's bringing new ideas</li>
+        <li>The client stops responding to emails within the day</li>
+        <li>You're doing work without clear direction or feedback</li>
+        <li>You find yourself going through the motions rather than driving the agenda</li>
+      </ul>
+    </div>
+    <div class="callout callout-red">
+      <div class="callout-label">The fix</div>
+      <div class="callout-text">Bring something new to the table. An insight, a question, a challenge, an idea. Anything that re-engages them and reminds them why they hired us. Momentum is your responsibility to maintain — not theirs.</div>
+    </div>
+    <div class="exercise-card">
+      <div class="exercise-label">Exercise — 10 mins</div>
+      <div class="exercise-text">
+        <p>Rate your current engagements on momentum — 1 (dying) to 5 (flying). Don't overthink it.</p>
+        <p>For anything rated 3 or below: what's one thing you could do this week to shift it? Share with the group.</p>
+        <p>Facilitator: if someone says "I'd send a check-in email" — push harder. What would actually re-engage them?</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── ADAPTABILITY ── -->
+  <div id="tab-adapt" class="section">
+    <div class="principle-hero">
+      <div class="principle-eyebrow">Module 07</div>
+      <div class="principle-title-big">Adaptability<br>vs process</div>
+      <div class="principle-tagline">Process is for executors. Senior people know when to flex it.</div>
+    </div>
+    <div class="content-block">
+      <div class="block-label">The shift</div>
+      <div class="block-text">Process is great at executor level — it keeps quality consistent and stops things falling through the cracks. But rigid process adherence becomes a liability as you get more senior, especially when timelines are tight. The skill is knowing when to adapt without compromising quality or scope. And critically: flagging the constraint early, not at delivery.</div>
+    </div>
+    <div class="two-col">
+      <div class="col-card">
+        <div class="col-label col-label-red">The executor trap</div>
+        <ul class="col-list">
+          <li>Follows process in strict sequence</li>
+          <li>Waits for one phase to finish before starting the next</li>
+          <li>Reports back at delivery: "I'm late"</li>
+          <li>Process is the safety net</li>
+          <li>Sees adaptation as cutting corners</li>
+        </ul>
+      </div>
+      <div class="col-card">
+        <div class="col-label col-label-green">The senior mindset</div>
+        <ul class="col-list">
+          <li>Uses process as a guide, not a script</li>
+          <li>Identifies where phases can bleed into each other</li>
+          <li>Flags constraint early and proposes a solution</li>
+          <li>Client outcome is the safety net</li>
+          <li>Adapts without compromising quality or scope</li>
+        </ul>
+      </div>
+    </div>
+    <div class="case-study-box">
+      <div class="cs-label">Real example — Bridgit diagnostic</div>
+      <div class="cs-title">What happened</div>
+      <div class="cs-text">We had a 3-week diagnostic requiring 50 discovery interviews. The instinct was to plan it linearly: week 1 is interviews, week 2 is analysis, week 3 is synthesis and output. Clean. Process-driven. Completely incompatible with the timeline.</div>
+    </div>
+    <div class="case-study-box positive">
+      <div class="cs-label">What the right approach looked like</div>
+      <div class="cs-title">The fix</div>
+      <div class="cs-text">Analysis starts as soon as you get access — not when interviews are done. Patterns emerge in week 1. Themes repeat. You begin forming hypotheses and testing them in subsequent conversations. By week 3, you're refining conclusions, not starting them. The process didn't change. The sequencing did.</div>
+    </div>
+    <div class="callout callout-amber">
+      <div class="callout-label">The key question</div>
+      <div class="callout-text">"If I follow this process exactly as written, will I hit the client's timeline? If not — what needs to flex, and how do I flex it without losing quality?"</div>
+    </div>
+    <div class="exercise-card">
+      <div class="exercise-label">Exercise — 15 mins</div>
+      <div class="exercise-text">
+        <p>Think of a time when you or your team followed process faithfully and still ended up late or scrambling. What was the constraint? At what point did you know? When should you have known?</p>
+        <p>Now think of a time you adapted. What did you flex? What was the risk, and how did you manage it?</p>
+        <p>Facilitator: push past the first answer. Ask "what else could have flexed?" and "who had the information to flag this earlier and didn't?"</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── PRICING ── -->
+  <div id="tab-pricing" class="section">
+    <div class="principle-hero">
+      <div class="principle-eyebrow">Module 08</div>
+      <div class="principle-title-big">Pricing<br>extras</div>
+      <div class="principle-tagline">The conversation most people avoid. It shouldn't be.</div>
+    </div>
+    <div class="content-block">
+      <div class="block-label">Why this matters</div>
+      <div class="block-text">When a client asks for something outside scope, you have two options: say yes and quietly resent it, or have the conversation. The goal is for you to be better at having it than we are — clearly, confidently, and without it feeling like a negotiation. This is not about being difficult. It's about being professional.</div>
+    </div>
+    <div class="callout callout-amber">
+      <div class="callout-label">The two worst outcomes</div>
+      <div class="callout-text">Saying yes, doing it for free, and resenting it. Or saying no awkwardly and making the client feel like they asked for too much. Both damage the relationship. The middle path is always available.</div>
+    </div>
+
+    <div class="content-block" style="margin-top:2rem;">
+      <div class="block-label">Scenarios</div>
+    </div>
+
+    <div class="scenario-card" onclick="toggleScenario(this)">
+      <div class="scenario-header">
+        <div>
+          <div class="scenario-title">The "can you just..." request</div>
+          <div class="scenario-sub">Client asks for something small that isn't small</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;flex-shrink:0;">
+          <span class="scenario-badge">Pricing</span>
+          <span class="chev">▾</span>
+        </div>
+      </div>
+      <div class="scenario-body">
+        <div class="scenario-situation">Client says: "Could you also build out a dashboard for the exec team? Shouldn't take long — just pulling the same data." You estimate it's about two days' work.</div>
+        <button class="reveal-btn" onclick="revealAnswer(event, this)">Reveal model answer</button>
+        <div class="model-answer">
+          <div class="model-answer-label">Model answer</div>
+          <p>"Happy to do that — let me scope it properly so I can give you a clear picture of what's involved. It looks like about two days of work. We can add it as an extension to the current engagement, or I can bring you a quick cost to do it as a separate piece — whatever works better for your budget. How would you like to handle it?"</p>
+          <p>You're not saying no and you're not saying yes for free. You're making it a normal business conversation. Most clients respect this.</p>
+        </div>
+        <div class="dq-label">Discussion questions</div>
+        <ul class="dq-list">
+          <li>How do you estimate quickly enough in the moment to give a rough number?</li>
+          <li>What do you do if they push back and say "I thought this was included"?</li>
+          <li>At what size does something become a conversation vs. a goodwill gesture?</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="scenario-card" onclick="toggleScenario(this)">
+      <div class="scenario-header">
+        <div>
+          <div class="scenario-title">The vague extension</div>
+          <div class="scenario-sub">Client wants to stay on but hasn't defined what that means</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;flex-shrink:0;">
+          <span class="scenario-badge">Pricing</span>
+          <span class="chev">▾</span>
+        </div>
+      </div>
+      <div class="scenario-body">
+        <div class="scenario-situation">Final week of a 6-week engagement. The client says they'd love you to "stay on and keep an eye on things" for another month. No scope defined.</div>
+        <button class="reveal-btn" onclick="revealAnswer(event, this)">Reveal model answer</button>
+        <div class="model-answer">
+          <div class="model-answer-label">Model answer</div>
+          <p>"That's great to hear — let's make sure we set it up properly so you get real value from it. Can we spend 30 minutes this week defining what 'keeping an eye on things' looks like in practice — what we'd be doing, what outcomes we're aiming for, and what cadence works? Then I can put together a simple scope and cost."</p>
+          <p>Never agree to a vague extension. It leads to scope creep, unclear expectations, and eventually a difficult conversation. If the client values the relationship, they'll respect you for wanting to set it up properly.</p>
+        </div>
+        <div class="dq-label">Discussion questions</div>
+        <ul class="dq-list">
+          <li>Why do people avoid this conversation? What are they afraid of?</li>
+          <li>What's the cost of agreeing to a vague extension vs. scoping it properly?</li>
+          <li>Has anyone navigated this well? What did you say?</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="content-block" style="margin-top:2rem;">
+      <div class="block-label">Language guide — what to say and what to avoid</div>
+    </div>
+
+    <div class="phrase-rows">
+      <div class="phrase-row">
+        <div class="phrase-half"><div class="phrase-sub phrase-avoid">Avoid</div><div class="phrase-text">"That's not in scope."</div></div>
+        <div class="phrase-half"><div class="phrase-sub phrase-instead">Instead</div><div class="phrase-text">"Let me scope that out and come back to you with what's involved."</div></div>
+      </div>
+      <div class="phrase-row">
+        <div class="phrase-half"><div class="phrase-sub phrase-avoid">Avoid</div><div class="phrase-text">"I'll have to check with Arani."</div></div>
+        <div class="phrase-half"><div class="phrase-sub phrase-instead">Instead</div><div class="phrase-text">"I can put together a quick outline of what that would look like — give me until end of week."</div></div>
+      </div>
+      <div class="phrase-row">
+        <div class="phrase-half"><div class="phrase-sub phrase-avoid">Avoid</div><div class="phrase-text">"Sure, I'll do it." (and say nothing more)</div></div>
+        <div class="phrase-half"><div class="phrase-sub phrase-instead">Instead</div><div class="phrase-text">"Happy to — if it's small I'll fold it in. If it's bigger I'll flag it before we start."</div></div>
+      </div>
+      <div class="phrase-row">
+        <div class="phrase-half"><div class="phrase-sub phrase-avoid">Avoid</div><div class="phrase-text">"We'd need to charge for that."</div></div>
+        <div class="phrase-half"><div class="phrase-sub phrase-instead">Instead</div><div class="phrase-text">"This looks like about [X] days — we can add it to the current engagement or scope it separately. What works best?"</div></div>
+      </div>
+    </div>
+
+    <div class="exercise-card">
+      <div class="exercise-label">Exercise — 15 mins</div>
+      <div class="exercise-text">
+        <p>Role play in pairs. One person plays the client, one plays the Vollardian consultant. The client asks for something outside scope — make it realistic to your current engagements.</p>
+        <p>The consultant has to handle it in the moment, without saying "I'll have to get back to you" or "I'll check with Arani."</p>
+        <p>Debrief: what was hard? What language worked? What would you change?</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="workshop-footer">
+    <div class="footer-logo">Vollardian</div>
+    <div class="footer-meta">Confidential · Internal use only · 2026</div>
+  </footer>
+
+</div>
+
+<script>
+  function switchTab(name) {
+    const tabs = ['overview','p1','p2','p3','p4','p5','p6','adapt','pricing'];
+    document.querySelectorAll('.tab-btn').forEach((btn, i) => {
+      btn.classList.toggle('active', tabs[i] === name);
+    });
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.getElementById('tab-' + name).classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  function toggleScenario(card) { card.classList.toggle('open'); }
+  function revealAnswer(e, btn) {
+    e.stopPropagation();
+    btn.nextElementSibling.classList.add('visible');
+    btn.style.display = 'none';
+  }
+</script>
+</body>
+</html>
