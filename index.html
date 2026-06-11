@@ -37,7 +37,6 @@
     line-height: 1.6;
   }
 
-  /* ── PAGE LAYOUT ── */
   .page-wrap {
     max-width: 860px;
     margin: 0 auto;
@@ -62,9 +61,7 @@
     text-transform: uppercase;
     color: var(--teal);
   }
-  .header-right {
-    text-align: right;
-  }
+  .header-right { text-align: right; }
   .workshop-kicker {
     font-size: 10px;
     letter-spacing: 0.14em;
@@ -89,7 +86,7 @@
     letter-spacing: 0.05em;
   }
 
-  /* ── OPENING STATEMENT ── */
+  /* ── OPENING ── */
   .opening-block {
     background: var(--card-bg);
     border-left: 3px solid var(--teal);
@@ -110,10 +107,7 @@
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
   }
-  .tab-bar {
-    display: flex;
-    min-width: max-content;
-  }
+  .tab-bar { display: flex; min-width: max-content; }
   .tab-btn {
     padding: 0.7rem 1rem 0.65rem;
     font-family: Arial, Helvetica, sans-serif;
@@ -131,10 +125,7 @@
     margin-bottom: -1px;
   }
   .tab-btn:hover { color: var(--off-white); }
-  .tab-btn.active {
-    color: var(--teal-bright);
-    border-bottom-color: var(--teal-bright);
-  }
+  .tab-btn.active { color: var(--teal-bright); border-bottom-color: var(--teal-bright); }
   .tab-num {
     display: block;
     font-size: 9px;
@@ -189,7 +180,7 @@
     max-width: 580px;
   }
 
-  /* ── CONTENT BLOCKS ── */
+  /* ── CONTENT ── */
   .content-block { margin-bottom: 1.75rem; }
   .block-label {
     font-size: 10px;
@@ -199,11 +190,7 @@
     color: var(--teal);
     margin-bottom: 0.65rem;
   }
-  .block-text {
-    font-size: 14px;
-    color: var(--off-white);
-    line-height: 1.75;
-  }
+  .block-text { font-size: 14px; color: var(--off-white); line-height: 1.75; }
 
   /* ── CALLOUTS ── */
   .callout {
@@ -269,10 +256,7 @@
     background: var(--border);
   }
   @media (max-width: 560px) { .two-col { grid-template-columns: 1fr; } }
-  .col-card {
-    background: var(--card-bg);
-    padding: 1.25rem 1.5rem;
-  }
+  .col-card { background: var(--card-bg); padding: 1.25rem 1.5rem; }
   .col-label {
     font-size: 10px;
     font-weight: 700;
@@ -354,6 +338,41 @@
     padding-bottom: 1.5rem;
     border-bottom: 1px solid var(--border);
   }
+
+  /* ── BOOK CALLOUT ── */
+  .book-block {
+    display: flex;
+    gap: 1.25rem;
+    align-items: flex-start;
+    background: var(--card-bg);
+    border: 1px solid var(--border-strong);
+    padding: 1.25rem 1.5rem;
+    margin: 1.5rem 0;
+  }
+  .book-icon {
+    font-size: 28px;
+    flex-shrink: 0;
+    line-height: 1;
+    margin-top: 2px;
+  }
+  .book-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 0.4rem;
+  }
+  .book-title {
+    font-family: Arial Black, Arial, Helvetica, sans-serif;
+    font-weight: 900;
+    font-size: 14px;
+    text-transform: uppercase;
+    color: var(--white);
+    margin-bottom: 0.4rem;
+    letter-spacing: 0.02em;
+  }
+  .book-text { font-size: 13.5px; color: var(--off-white); line-height: 1.65; }
 
   /* ── SCENARIOS ── */
   .scenario-card {
@@ -477,10 +496,7 @@
     background: var(--border);
   }
   @media (max-width: 480px) { .phrase-row { grid-template-columns: 1fr; } }
-  .phrase-half {
-    background: var(--card-bg);
-    padding: 0.85rem 1.1rem;
-  }
+  .phrase-half { background: var(--card-bg); padding: 0.85rem 1.1rem; }
   .phrase-sub {
     font-size: 10px;
     font-weight: 700;
@@ -513,7 +529,6 @@
   }
   .footer-meta { font-size: 11px; color: var(--gray-dim); letter-spacing: 0.05em; }
 
-  /* scrollbar */
   ::-webkit-scrollbar { height: 3px; width: 3px; }
   ::-webkit-scrollbar-track { background: var(--black); }
   ::-webkit-scrollbar-thumb { background: var(--gray-dim); }
@@ -522,7 +537,6 @@
 <body>
 <div class="page-wrap">
 
-  <!-- HEADER -->
   <header class="site-header">
     <div class="logo">Vollardian</div>
     <div class="header-right">
@@ -532,22 +546,20 @@
     </div>
   </header>
 
-  <!-- OPENING STATEMENT -->
   <div class="opening-block">
     <div class="opening-text">"We're not here today because anyone is doing a bad job. The work is good. But there's a ceiling on what good technical work alone can achieve — for you, and for us. Commercial mindset is what breaks through it. And here's the thing: we don't think it can be fully taught. You either start seeing clients as relationships or you don't. What we can do is show you what it looks like, give you the language, and put you in situations where you have to practise. The rest is up to you."</div>
   </div>
 
-  <!-- TABS -->
   <div class="tab-bar-wrap">
     <div class="tab-bar" role="tablist">
       <button class="tab-btn active" role="tab" onclick="switchTab('overview')"><span class="tab-num">Intro</span>Overview</button>
-      <button class="tab-btn" role="tab" onclick="switchTab('p1')"><span class="tab-num">01</span>Mates</button>
-      <button class="tab-btn" role="tab" onclick="switchTab('p2')"><span class="tab-num">02</span>Wow Moment</button>
-      <button class="tab-btn" role="tab" onclick="switchTab('p3')"><span class="tab-num">03</span>Money</button>
-      <button class="tab-btn" role="tab" onclick="switchTab('p4')"><span class="tab-num">04</span>Dots</button>
-      <button class="tab-btn" role="tab" onclick="switchTab('p5')"><span class="tab-num">05</span>Listen</button>
-      <button class="tab-btn" role="tab" onclick="switchTab('p6')"><span class="tab-num">06</span>Urgency</button>
-      <button class="tab-btn" role="tab" onclick="switchTab('adapt')"><span class="tab-num">07</span>Adaptability</button>
+      <button class="tab-btn" role="tab" onclick="switchTab('p1')"><span class="tab-num">01</span>Money</button>
+      <button class="tab-btn" role="tab" onclick="switchTab('p2')"><span class="tab-num">02</span>Listen</button>
+      <button class="tab-btn" role="tab" onclick="switchTab('p3')"><span class="tab-num">03</span>Urgency</button>
+      <button class="tab-btn" role="tab" onclick="switchTab('p4')"><span class="tab-num">04</span>Adaptability</button>
+      <button class="tab-btn" role="tab" onclick="switchTab('p5')"><span class="tab-num">05</span>Dots</button>
+      <button class="tab-btn" role="tab" onclick="switchTab('p6')"><span class="tab-num">06</span>Wow Moment</button>
+      <button class="tab-btn" role="tab" onclick="switchTab('p7')"><span class="tab-num">07</span>Mates</button>
       <button class="tab-btn" role="tab" onclick="switchTab('pricing')"><span class="tab-num">08</span>Pricing Extras</button>
     </div>
   </div>
@@ -577,74 +589,25 @@
       <div class="block-text">Your job is not just to deliver a project. Your job is to make the next engagement feel inevitable. Surface new problems during delivery — don't save them for a debrief. Build relationships beyond your direct contact. Give your client champion the language and the business case to sell Vollardian internally.</div>
     </div>
 
+    <div class="book-block">
+      <div class="book-icon">📖</div>
+      <div>
+        <div class="book-label">Required reading — the foundation</div>
+        <div class="book-title">Extreme Ownership — Jocko Willink</div>
+        <div class="book-text">We asked everyone to read this for a reason. Extreme Ownership is the non-negotiable underpinning of everything in this workshop. It means no excuses, no blame, no "that wasn't my remit." If something goes wrong on your engagement — the brief, the timeline, the client relationship, the scope — it is your problem to own and fix. Not the client's. Not the process's. Yours. Everything else in today's session sits on top of that foundation. If you haven't read it, that's your first action item.</div>
+      </div>
+    </div>
+
     <div class="callout callout-amber">
       <div class="callout-label">A word of warning</div>
       <div class="callout-text">Commercial mindset isn't a technique. You can't fake it and clients will know if you try. The goal of today is to get you thinking differently — not to give you a script.</div>
     </div>
   </div>
 
-  <!-- ── P1 ── -->
+  <!-- ── 01 MONEY ── -->
   <div id="tab-p1" class="section">
     <div class="principle-hero">
       <div class="principle-eyebrow">Principle 01</div>
-      <div class="principle-title-big">Become mates<br>with your client</div>
-      <div class="principle-tagline">The best client relationships feel like a peer-to-peer catch-up, not a status update.</div>
-    </div>
-    <div class="content-block">
-      <div class="block-label">The principle</div>
-      <div class="block-text">The best client relationships are ones where you can pick up the phone, share an idea, or ask for help without it feeling like a formal interaction. This doesn't happen overnight. It happens through consistent, genuine interest in the other person and their business.</div>
-    </div>
-    <div class="content-block">
-      <div class="block-label">What this actually looks like</div>
-      <div class="block-text">Get to know them as people. What drives them? What are they worried about? What are they excited about outside of work? When you build this kind of rapport, two things happen: they start calling you with ideas and opportunities rather than you always chasing them, and they become far more open about the real problems in the business — not just the sanitised version.</div>
-    </div>
-    <div class="callout callout-green">
-      <div class="callout-label">The goal</div>
-      <div class="callout-text">You want the client to see you as an extension of their team, not an external contractor. When they're thinking about a new challenge or opportunity, your name should be one of the first that comes to mind. That only happens if the relationship goes beyond transactional.</div>
-    </div>
-    <div class="exercise-card">
-      <div class="exercise-label">Exercise — 10 mins</div>
-      <div class="exercise-text">
-        <p>Pick one of your current clients. What do you actually know about them as a person — not their role, not the project?</p>
-        <p>What are they worried about right now? What would make their year?</p>
-        <p>If you can't answer those questions, that's the gap. Share with the group: what's one thing you could do this week to change that?</p>
-      </div>
-    </div>
-  </div>
-
-  <!-- ── P2 ── -->
-  <div id="tab-p2" class="section">
-    <div class="principle-hero">
-      <div class="principle-eyebrow">Principle 02</div>
-      <div class="principle-title-big">Create a wow<br>moment in week 1</div>
-      <div class="principle-tagline">First impressions set the tone for the entire engagement.</div>
-    </div>
-    <div class="content-block">
-      <div class="block-label">The principle</div>
-      <div class="block-text">Momentum is highest at the start. The client is excited, they're investing time, and they want to see results. This is where your week 1 wow factor matters most. Move fast, show value early, and keep the energy high. It doesn't have to be your biggest deliverable — it just has to make them think "yes, we chose the right people."</div>
-    </div>
-    <div class="content-block">
-      <div class="block-label">Example</div>
-      <div class="block-text">Sending a tight, insight-led summary of your first kick-off meeting — one that surfaces an observation they hadn't articulated themselves — lands very differently from a project plan template. It signals that you're already thinking about their business, not just managing your workload.</div>
-    </div>
-    <div class="callout callout-amber">
-      <div class="callout-label">The trap</div>
-      <div class="callout-text">Most people spend week 1 setting up processes and getting access to systems. That's necessary — but it's invisible to the client. Find one thing that creates visible value fast, even if it's small.</div>
-    </div>
-    <div class="exercise-card">
-      <div class="exercise-label">Exercise — 10 mins</div>
-      <div class="exercise-text">
-        <p>Think about your last new engagement kick-off. What was the first thing you delivered? How did the client respond?</p>
-        <p>If you were starting that engagement again tomorrow, what would you do differently in week 1?</p>
-        <p>Go around the group — what's the best "wow moment" anyone has pulled off early in an engagement?</p>
-      </div>
-    </div>
-  </div>
-
-  <!-- ── P3 ── -->
-  <div id="tab-p3" class="section">
-    <div class="principle-hero">
-      <div class="principle-eyebrow">Principle 03</div>
       <div class="principle-title-big">Understand how<br>the business makes money</div>
       <div class="principle-tagline">If you don't understand exactly how customers buy, you can't change how clients sell.</div>
     </div>
@@ -670,38 +633,10 @@
     </div>
   </div>
 
-  <!-- ── P4 ── -->
-  <div id="tab-p4" class="section">
+  <!-- ── 02 LISTEN ── -->
+  <div id="tab-p2" class="section">
     <div class="principle-hero">
-      <div class="principle-eyebrow">Principle 04</div>
-      <div class="principle-title-big">Connect<br>the dots</div>
-      <div class="principle-tagline">Map the org. Understand who's who, what they care about, and who has the power to say yes.</div>
-    </div>
-    <div class="content-block">
-      <div class="block-label">The principle</div>
-      <div class="block-text">You should be building a mental map of the client's organisation from day one. Who reports to whom? Who are the informal power brokers? Who is your internal champion, and what do they need from you to sell Vollardian internally? Who else in the business has a problem we could solve?</div>
-    </div>
-    <div class="content-block">
-      <div class="block-label">Why it matters</div>
-      <div class="block-text">These relationships are assets — not just for this engagement, but for the next one. The next time we go in, we already know the landscape. We don't start from scratch. We start from a warm introduction and an existing reputation.</div>
-    </div>
-    <div class="callout callout-amber">
-      <div class="callout-label">The missed opportunity</div>
-      <div class="callout-text">Most project leads talk to one or two people and never go wider. Every person you don't meet is a relationship that doesn't exist yet — and a door that stays closed.</div>
-    </div>
-    <div class="exercise-card">
-      <div class="exercise-label">Exercise — 10 mins</div>
-      <div class="exercise-text">
-        <p>Draw a rough org map of one of your current clients from memory — roles, names, and how they connect. Mark the ones you've had a real conversation with (not just a meeting).</p>
-        <p>Who are you not talking to that you should be? What's one practical way to change that before the end of this engagement?</p>
-      </div>
-    </div>
-  </div>
-
-  <!-- ── P5 ── -->
-  <div id="tab-p5" class="section">
-    <div class="principle-hero">
-      <div class="principle-eyebrow">Principle 05</div>
+      <div class="principle-eyebrow">Principle 02</div>
       <div class="principle-title-big">Listen and<br>build memory</div>
       <div class="principle-tagline">Consider leaving your laptop out of meetings. Listen deeply. You'll retain more than you think.</div>
     </div>
@@ -726,10 +661,10 @@
     </div>
   </div>
 
-  <!-- ── P6 ── -->
-  <div id="tab-p6" class="section">
+  <!-- ── 03 URGENCY ── -->
+  <div id="tab-p3" class="section">
     <div class="principle-hero">
-      <div class="principle-eyebrow">Principle 06</div>
+      <div class="principle-eyebrow">Principle 03</div>
       <div class="principle-title-big">Move with<br>speed and urgency</div>
       <div class="principle-tagline">Clients notice pace. Speed signals that you care about their outcomes as much as they do.</div>
     </div>
@@ -750,20 +685,44 @@
       <div class="callout-label">The fix</div>
       <div class="callout-text">Bring something new to the table. An insight, a question, a challenge, an idea. Anything that re-engages them and reminds them why they hired us. Momentum is your responsibility to maintain — not theirs.</div>
     </div>
+
+    <div class="content-block" style="margin-top:2rem;">
+      <div class="block-label">Stakeholder comms — the missed opportunity</div>
+      <div class="block-text">Urgency isn't just about pace. It's about what you communicate and to whom. Senior stakeholders need to feel the momentum of an engagement — and if your updates to them are hollow, they'll fill the silence with doubt. A weekly report that says nothing is worse than no report at all.</div>
+    </div>
+
+    <div class="case-study-box">
+      <div class="cs-label">Real example — weekly report to leadership</div>
+      <div class="cs-title">What the email said</div>
+      <div class="cs-text">Week 3 update to three senior leaders. It listed activities (3 discovery interviews conducted, diagnostic report built) and next week's tasks (present findings to leadership team). No themes. No early observations. No signal that the team had formed a view. The closing item said "we will present findings next week" — rather than sharing a preview and framing the session as a working discussion.</div>
+    </div>
+
+    <div class="case-study-box positive">
+      <div class="cs-label">What it should have done</div>
+      <div class="cs-title">The opportunity</div>
+      <div class="cs-text">By week 3 of a diagnostic, you have patterns. You've heard things multiple times. You have a point of view forming. Senior stakeholders want to feel that — even a sentence like "we're seeing a consistent theme around X" does more work than a bullet list of tasks. And rather than announcing a presentation, offer to share the draft findings beforehand so the session becomes a conversation, not a reveal. That's a very different relationship.</div>
+    </div>
+
+    <div class="callout callout-amber">
+      <div class="callout-label">The rule</div>
+      <div class="callout-text">Senior stakeholder updates should always contain: one early observation or theme, one signal of where you're headed, and a clear invitation to engage — not just a notice that something is coming. If you're only reporting activity, you're not communicating commercially.</div>
+    </div>
+
     <div class="exercise-card">
       <div class="exercise-label">Exercise — 10 mins</div>
       <div class="exercise-text">
         <p>Rate your current engagements on momentum — 1 (dying) to 5 (flying). Don't overthink it.</p>
         <p>For anything rated 3 or below: what's one thing you could do this week to shift it? Share with the group.</p>
+        <p>Pull up your last senior stakeholder update for a current engagement. Does it contain an observation, a direction, and an invitation to engage? If not — rewrite the opening two sentences right now.</p>
         <p>Facilitator: if someone says "I'd send a check-in email" — push harder. What would actually re-engage them?</p>
       </div>
     </div>
   </div>
 
-  <!-- ── ADAPTABILITY ── -->
-  <div id="tab-adapt" class="section">
+  <!-- ── 04 ADAPTABILITY ── -->
+  <div id="tab-p4" class="section">
     <div class="principle-hero">
-      <div class="principle-eyebrow">Module 07</div>
+      <div class="principle-eyebrow">Module 04</div>
       <div class="principle-title-big">Adaptability<br>vs process</div>
       <div class="principle-tagline">Process is for executors. Senior people know when to flex it.</div>
     </div>
@@ -817,7 +776,93 @@
     </div>
   </div>
 
-  <!-- ── PRICING ── -->
+  <!-- ── 05 DOTS ── -->
+  <div id="tab-p5" class="section">
+    <div class="principle-hero">
+      <div class="principle-eyebrow">Principle 05</div>
+      <div class="principle-title-big">Connect<br>the dots</div>
+      <div class="principle-tagline">Map the org. Understand who's who, what they care about, and who has the power to say yes.</div>
+    </div>
+    <div class="content-block">
+      <div class="block-label">The principle</div>
+      <div class="block-text">You should be building a mental map of the client's organisation from day one. Who reports to whom? Who are the informal power brokers? Who is your internal champion, and what do they need from you to sell Vollardian internally? Who else in the business has a problem we could solve?</div>
+    </div>
+    <div class="content-block">
+      <div class="block-label">Why it matters</div>
+      <div class="block-text">These relationships are assets — not just for this engagement, but for the next one. The next time we go in, we already know the landscape. We don't start from scratch. We start from a warm introduction and an existing reputation.</div>
+    </div>
+    <div class="callout callout-amber">
+      <div class="callout-label">The missed opportunity</div>
+      <div class="callout-text">Most project leads talk to one or two people and never go wider. Every person you don't meet is a relationship that doesn't exist yet — and a door that stays closed.</div>
+    </div>
+    <div class="exercise-card">
+      <div class="exercise-label">Exercise — 10 mins</div>
+      <div class="exercise-text">
+        <p>Draw a rough org map of one of your current clients from memory — roles, names, and how they connect. Mark the ones you've had a real conversation with (not just a meeting).</p>
+        <p>Who are you not talking to that you should be? What's one practical way to change that before the end of this engagement?</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── 06 WOW MOMENT ── -->
+  <div id="tab-p6" class="section">
+    <div class="principle-hero">
+      <div class="principle-eyebrow">Principle 06</div>
+      <div class="principle-title-big">Create a wow<br>moment in week 1</div>
+      <div class="principle-tagline">First impressions set the tone for the entire engagement.</div>
+    </div>
+    <div class="content-block">
+      <div class="block-label">The principle</div>
+      <div class="block-text">Momentum is highest at the start. The client is excited, they're investing time, and they want to see results. This is where your week 1 wow factor matters most. Move fast, show value early, and keep the energy high. It doesn't have to be your biggest deliverable — it just has to make them think "yes, we chose the right people."</div>
+    </div>
+    <div class="content-block">
+      <div class="block-label">Example</div>
+      <div class="block-text">Sending a tight, insight-led summary of your first kick-off meeting — one that surfaces an observation they hadn't articulated themselves — lands very differently from a project plan template. It signals that you're already thinking about their business, not just managing your workload.</div>
+    </div>
+    <div class="callout callout-amber">
+      <div class="callout-label">The trap</div>
+      <div class="callout-text">Most people spend week 1 setting up processes and getting access to systems. That's necessary — but it's invisible to the client. Find one thing that creates visible value fast, even if it's small.</div>
+    </div>
+    <div class="exercise-card">
+      <div class="exercise-label">Exercise — 10 mins</div>
+      <div class="exercise-text">
+        <p>Think about your last new engagement kick-off. What was the first thing you delivered? How did the client respond?</p>
+        <p>If you were starting that engagement again tomorrow, what would you do differently in week 1?</p>
+        <p>Go around the group — what's the best "wow moment" anyone has pulled off early in an engagement?</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── 07 MATES ── -->
+  <div id="tab-p7" class="section">
+    <div class="principle-hero">
+      <div class="principle-eyebrow">Principle 07</div>
+      <div class="principle-title-big">Become mates<br>with your client</div>
+      <div class="principle-tagline">The best client relationships feel like a peer-to-peer catch-up, not a status update.</div>
+    </div>
+    <div class="content-block">
+      <div class="block-label">The principle</div>
+      <div class="block-text">The best client relationships are ones where you can pick up the phone, share an idea, or ask for help without it feeling like a formal interaction. This doesn't happen overnight. It happens through consistent, genuine interest in the other person and their business.</div>
+    </div>
+    <div class="content-block">
+      <div class="block-label">What this actually looks like</div>
+      <div class="block-text">Get to know them as people. What drives them? What are they worried about? What are they excited about outside of work? When you build this kind of rapport, two things happen: they start calling you with ideas and opportunities rather than you always chasing them, and they become far more open about the real problems in the business — not just the sanitised version.</div>
+    </div>
+    <div class="callout callout-green">
+      <div class="callout-label">The goal</div>
+      <div class="callout-text">You want the client to see you as an extension of their team, not an external contractor. When they're thinking about a new challenge or opportunity, your name should be one of the first that comes to mind. That only happens if the relationship goes beyond transactional.</div>
+    </div>
+    <div class="exercise-card">
+      <div class="exercise-label">Exercise — 10 mins</div>
+      <div class="exercise-text">
+        <p>Pick one of your current clients. What do you actually know about them as a person — not their role, not the project?</p>
+        <p>What are they worried about right now? What would make their year?</p>
+        <p>If you can't answer those questions, that's the gap. Share with the group: what's one thing you could do this week to change that?</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── 08 PRICING ── -->
   <div id="tab-pricing" class="section">
     <div class="principle-hero">
       <div class="principle-eyebrow">Module 08</div>
@@ -926,7 +971,6 @@
     </div>
   </div>
 
-  <!-- FOOTER -->
   <footer class="workshop-footer">
     <div class="footer-logo">Vollardian</div>
     <div class="footer-meta">Confidential · Internal use only · 2026</div>
@@ -936,7 +980,7 @@
 
 <script>
   function switchTab(name) {
-    const tabs = ['overview','p1','p2','p3','p4','p5','p6','adapt','pricing'];
+    const tabs = ['overview','p1','p2','p3','p4','p5','p6','p7','pricing'];
     document.querySelectorAll('.tab-btn').forEach((btn, i) => {
       btn.classList.toggle('active', tabs[i] === name);
     });
